@@ -10,7 +10,6 @@ const adminRoutes = require('./routes/adminRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
@@ -35,6 +34,11 @@ app.get('/api/cek_koneksi', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server Traditionalist berjalan pada port ${PORT}`);
-});
+const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server Traditionalist berjalan pada port ${PORT}`);
+    });
+}
+
+module.exports = app;
