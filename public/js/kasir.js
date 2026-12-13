@@ -9,7 +9,7 @@ function logoutAkun() {
 
 function renderQrTakeOut() {
     document.getElementById('box-qr-takeout').innerHTML = `
-        <a href="/?meja=takeout" class="btn-primary" style="display: inline-block; text-decoration: none; text-align: center;">
+        <a href="/index.html?meja=takeout" class="btn-primary" style="display: inline-block; text-decoration: none; text-align: center;">
             Buka Menu Take Out
         </a>
     `;

@@ -12,7 +12,7 @@ async function muatQrMeja() {
     const baseUrl = window.location.origin;
 
     container.innerHTML = mejaDineIn.map(m => {
-        const targetUrl = `${baseUrl}/?meja=${m.kode_meja}`;
+        const targetUrl = `${baseUrl}/index.html?meja=${m.kode_meja}`;
         const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(targetUrl)}`;
 
         return `
@@ -21,7 +21,7 @@ async function muatQrMeja() {
                 <div>
                     <img src="${qrImgUrl}" alt="QR ${m.kode_meja}">
                 </div>
-                <a href="/?meja=${m.kode_meja}" class="tab-btn active" style="display: inline-block; text-decoration: none; font-size: 14px; padding: 6px 12px;">
+                <a href="/index.html?meja=${m.kode_meja}" class="tab-btn active" style="display: inline-block; text-decoration: none; font-size: 14px; padding: 6px 12px;">
                     Buka Menu
                 </a>
             </div>

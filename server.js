@@ -13,6 +13,12 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.get('/', (req, res) => {
+    if (req.query.meja) {
+        return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    }
+    res.sendFile(path.join(__dirname, 'public', 'portal.html'));
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/customer', customerRoutes);
