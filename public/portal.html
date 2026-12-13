@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Sistem Traditionalist</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .qr-card {
+            background-color: rgba(228, 214, 169, 0.92);
+            border: 1px solid var(--muted-sage);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+        .qr-card img {
+            width: 120px;
+            height: 120px;
+            border: 4px solid #FFFFFF;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+    <div class="header-brand">
+        <img src="/images/logo-traditionalist.jpg" alt="Logo Traditionalist" class="header-logo">
+        <h1>Traditionalist</h1>
+    </div>
+    </header>
+
+    <main class="container">
+        <div class="portal-grid">
+            <div class="card">
+                <h2 style="margin-bottom: 8px;">Login Operasional Staf</h2>
+                <p class="menu-meta">Masuk menggunakan akun Admin, Kasir, atau Kitchen.</p>
+
+                <form id="form-login" onsubmit="prosesLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="note-input" style="margin: 0;" required placeholder="Masukkan username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="note-input" style="margin: 0;" required placeholder="Masukkan password">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 6px;">Masuk ke Sistem</button>
+                </form>
+
+                <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--muted-sage); font-size: 14px;">
+                    <strong>Akun Uji Tersedia:</strong>
+                    <div>Admin: admin / admin123</div>
+                    <div>Kasir: kasir / kasir123</div>
+                    <div>Kitchen: kitchen / kitchen123</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 8px;">Kode QR Meja Pelanggan</h2>
+                <p class="menu-meta">berikut QR yang berada di masing2 meja pelanggan</p>
+                <div class="qr-grid" id="container-qr-meja"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/portal.js"></script>
+</body>
+</html>

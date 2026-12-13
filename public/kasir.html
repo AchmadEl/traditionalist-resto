@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Traditionalist</title>
+    <script>
+        (function() {
+            const raw = sessionStorage.getItem('user_traditionalist');
+            if (!raw) { window.location.replace('/portal.html'); return; }
+            const user = JSON.parse(raw);
+            if (user.peran !== 'kasir') { window.location.replace('/portal.html'); }
+        })();
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+    <div class="header-brand">
+        <img src="/images/logo-traditionalist.jpg" alt="Logo Traditionalist" class="header-logo">
+        <h1>Kasir Traditionalist</h1>
+    </div>
+    <div class="header-actions">
+        <button class="btn-back" onclick="kembaliKePortal()" title="Kembali ke Portal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <button class="btn-logout" onclick="logoutAkun()">Logout</button>
+    </div>
+    </header>
+
+    <main class="container">
+        <div class="kasir-layout">
+            <aside class="kasir-side-sticky">
+    <div class="card" style="text-align: center;">
+        <h3 style="margin-bottom: 10px; border-bottom: 1px solid #978F66; padding-bottom: 6px;">Pemesanan Take Out</h3>
+        <div id="box-qr-takeout"></div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-bottom: 10px; border-bottom: 1px solid #978F66; padding-bottom: 6px;">Pesanan Siap Diantar</h3>
+        <div id="list-siap-kasir"></div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-bottom: 10px; border-bottom: 1px solid #978F66; padding-bottom: 6px;">Meja Sedang Aktif</h3>
+        <div id="list-meja-kasir"></div>
+    </div>
+    </aside>
+
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <h2>Daftar Transaksi Hari Ini</h2>
+                    <button class="tab-btn active" onclick="muatPesananKasir()">Refresh</button>
+                </div>
+                <div class="transaksi-grid" id="list-kasir"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/kasir.js"></script>
+</body>
+</html>

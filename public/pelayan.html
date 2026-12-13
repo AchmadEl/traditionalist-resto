@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelayan Traditionalist</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Pelayan Traditionalist</h1>
+        <span class="badge-meja">POV PELAYAN</span>
+    </header>
+
+    <main class="container" style="max-width: 720px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h2>Pesanan Siap Diantar</h2>
+            <button class="tab-btn active" onclick="muatDataPelayan()">Muat Ulang</button>
+        </div>
+        <div id="list-siap" style="margin-bottom: 24px;"></div>
+
+        <h2 style="margin-bottom: 12px;">Meja Sedang Aktif</h2>
+        <div id="list-meja-aktif"></div>
+    </main>
+
+    <script src="/js/pelayan.js"></script>
+</body>
+</html>

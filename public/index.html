@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<header class="header">
+    <div class="header-brand">
+        <img src="/images/logo-traditionalist.jpg" alt="Logo Traditionalist" class="header-logo">
+        <h1>Traditionalist</h1>
+    </div>
+    <span class="badge-meja" id="label-meja">MEJA</span>
+</header>
+<body>
+    <header class="header">
+        <h1>Traditionalist</h1>
+        <span class="badge-meja" id="label-meja">MEJA</span>
+    </header>
+
+    <main class="container">
+        <div class="customer-layout">
+            <div>
+                <div id="box-antrian" class="card" style="display: none;">
+                    <h3 style="margin-bottom: 6px;">Status Antrian Meja Kamu</h3>
+                    <div id="list-antrian"></div>
+                </div>
+
+                <div class="tabs" id="kategori-tabs"></div>
+                <div class="menu-grid" id="daftar-menu"></div>
+            </div>
+
+            <aside class="desktop-sidebar">
+                <div class="card">
+                    <h3 style="margin-bottom: 10px; border-bottom: 1px solid #978F66; padding-bottom: 8px;">Keranjang Pesanan</h3>
+                    <div id="sidebar-keranjang-list" style="margin-bottom: 14px;">
+                        <p class="menu-meta">Belum ada menu yang dipilih.</p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin-bottom: 12px;">
+                        <span>Total:</span>
+                        <span id="sidebar-total-harga">Rp 0</span>
+                    </div>
+                    <button class="btn-primary" id="btn-sidebar-checkout" disabled style="opacity: 0.6;" onclick="bukaCheckout()">Lanjut Bayar</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="bottom-bar" id="bar-keranjang" style="display: none;">
+        <div>
+            <div id="total-item" style="font-size: 14px;">0 Item</div>
+            <div id="total-harga" style="font-size: 18px; font-weight: bold;">Rp 0</div>
+        </div>
+        <button class="btn-primary" style="width: auto;" onclick="bukaCheckout()">Lanjut Bayar</button>
+    </div>
+
+    <div class="modal-box" id="modal-checkout">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 10px;">Konfirmasi Pesanan</h2>
+            <div id="ringkasan-checkout" style="margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #978F66;"></div>
+
+            <label for="input-nama-pemesan"><strong>Nama Pemesan (Wajib):</strong></label>
+            <input type="text" id="input-nama-pemesan" class="note-input" style="margin-top: 4px;" placeholder="Masukkan nama kamu">
+
+            <label for="input-no-hp"><strong>Nomor HP (Opsional):</strong></label>
+            <input type="tel" id="input-no-hp" class="note-input" style="margin-top: 4px;" placeholder="Contoh: 08123456789">
+
+            <label for="metode-bayar"><strong>Pilih Metode Pembayaran:</strong></label>
+            <select id="metode-bayar" class="select-pay">
+                <option value="ewallet">Ewallet (Otomatis Lunas)</option>
+                <option value="qris">QR Scan (Otomatis Lunas)</option>
+                <option value="kasir">Bayar Langsung di Kasir</option>
+            </select>
+
+            <button class="btn-primary" onclick="kirimPesanan()">Pesan Sekarang</button>
+            <button class="tab-btn" style="width: 100%; margin-top: 8px;" onclick="tutupCheckout()">Batal</button>
+        </div>
+    </div>
+
+    <script src="/js/customer.js"></script>
+</body>
+</html>
