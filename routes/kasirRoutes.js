@@ -70,17 +70,27 @@ router.patch('/antar/:id', async (req, res) => {
     }
 });
 
-router.patch('/tutup/:id_sesi', async (req, res) => {
-    const { id_sesi } = req.params;
+router.post('/tutup/:id', async (req, res) => {
+    const { id } = req.params;
     const client = await pool.connect();
     try {
         await client.query('BEGIN');
         const sesiRes = await client.query(
             'UPDATE sesi_meja SET is_aktif = FALSE, waktu_selesai = CURRENT_TIMESTAMP WHERE id_sesi = $1 RETURNING id_meja',
-            [id_sesi]
+            [id]
         );
         if (sesiRes.rows.length > 0) {
-            await client.query("UPDATE meja SET status_meja = 'kosong' WHERE id_meja = $1", [sesiRes.rows[0].id_meja]);
+            const idMeja = sesiRes.rows[0].id_meja;
+            const cekSisa = await client.query(
+                'SELECT COUNT(*) FROM sesi_meja WHERE id_meja = $1 AND is_aktif = TRUE',
+                [idMeja]
+            );
+            if (parseInt(cekSisa.rows[0].count, 10) === 0) {
+                await client.query(
+                    "UPDATE meja SET status_meja = 'kosong' WHERE id_meja = $1",
+                    [idMeja]
+                );
+            }
         }
         await client.query('COMMIT');
         res.json({ status: 'sukses' });

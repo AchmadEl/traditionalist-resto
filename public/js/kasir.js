@@ -49,7 +49,7 @@ async function muatPesananKasir() {
         mejaBox.innerHTML = data.meja_aktif.map(m => `
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #978F66;">
                 <strong>${m.kode_meja.toUpperCase()}</strong>
-                <button class="tab-btn active" style="padding: 5px 12px; font-size: 13px;" onclick="tutupSesiMeja(${m.id_sesi})">Tutup Sesi</button>
+                <button class="tab-btn active" style="padding: 5px 12px; font-size: 13px;" onclick="tutupSesi(${m.id_sesi})">Tutup Sesi</button>
             </div>
         `).join('');
     }
@@ -117,12 +117,21 @@ async function konfirmasiAntar(idPesanan) {
     }
 }
 
-async function tutupSesiMeja(idSesi) {
-    if (!confirm('Tutup sesi meja ini setelah pelanggan selesai makan?')) return;
-    const res = await fetch(`/api/kasir/tutup/${idSesi}`, { method: 'PATCH' });
-    const data = await res.json();
-    if (data.status === 'sukses') {
-        muatPesananKasir();
+async function tutupSesi(idSesi) {
+    if (!confirm('Tutup sesi meja ini?')) return;
+    try {
+        const res = await fetch(`/api/kasir/tutup/${idSesi}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const hasil = await res.json();
+        if (hasil.status === 'sukses') {
+            location.reload();
+        } else {
+            alert(hasil.pesan || 'Gagal menutup sesi meja');
+        }
+    } catch (err) {
+        alert('Terjadi kesalahan koneksi saat menutup sesi');
     }
 }
 
